@@ -1,0 +1,69 @@
+table rfm
+	lineageTag: e98a4e0c-8360-4f04-b6ca-0613b5d34c10
+
+	measure 'Segment Customers' = COUNTROWS(rfm)
+		formatString: #,0
+		lineageTag: 220ec127-dc60-4ff3-bbd3-deb20cf658a2
+
+	measure 'Avg Recency (days)' = AVERAGE(rfm[Recency])
+		formatString: #,0
+		lineageTag: 6a4c00fe-95e5-44bb-bc2b-f7cab001d9b1
+
+	measure 'Avg Frequency' = AVERAGE(rfm[Frequency])
+		formatString: #,0
+		lineageTag: 8ac29386-8483-4a55-9161-61c0e9d8db7d
+
+	measure 'Avg Monetary' = AVERAGE(rfm[Monetary])
+		formatString: #,0
+		lineageTag: 9a11a933-251a-40b3-a437-b8542a4c5c74
+
+	column coustomer_key
+		dataType: string
+		lineageTag: c0b3d06a-8911-4904-8965-f4ce161de5d5
+		sourceColumn: coustomer_key
+
+	column Recency
+		dataType: int64
+		lineageTag: 5603fd0e-44bf-44c0-8ba3-5f0c657b62e3
+		summarizeBy: average
+		sourceColumn: Recency
+
+	column Frequency
+		dataType: int64
+		lineageTag: 8b9538af-8c59-4a20-bbe3-4b7a04dea9b9
+		summarizeBy: average
+		sourceColumn: Frequency
+
+	column Monetary
+		dataType: double
+		lineageTag: 0a088388-69f8-4d0f-90eb-3cf30a7bc95a
+		summarizeBy: average
+		sourceColumn: Monetary
+
+	column R_Score
+		dataType: int64
+		lineageTag: b38a2c19-4aae-441c-9fb7-423e18f46be5
+		summarizeBy: none
+		sourceColumn: R_Score
+
+	column F_Score
+		dataType: int64
+		lineageTag: b9e1b5c7-4668-4ff5-87e8-4292016223e4
+		summarizeBy: none
+		sourceColumn: F_Score
+
+	column M_Score
+		dataType: int64
+		lineageTag: 9ea74ea0-3d2e-4ffe-b209-51e208229a76
+		summarizeBy: none
+		sourceColumn: M_Score
+
+	column Segment
+		dataType: string
+		lineageTag: 789c0b14-1af1-459a-9b1d-b2b914514b66
+		sourceColumn: Segment
+
+	partition rfm = m
+		mode: import
+		source = let S = Csv.Document(File.Contents(DataFolder & "rfm.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(S,[PromoteAllScalars=true]), T = Table.TransformColumnTypes(H,{{"Recency", Int64.Type},{"Frequency", Int64.Type},{"Monetary", type number},{"R_Score", Int64.Type},{"F_Score", Int64.Type},{"M_Score", Int64.Type}}) in T
+

@@ -1,0 +1,27 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 1
+
+annotation PBI_ProTooling = ["MCP-PBIModeling","DevMode"]
+
+annotation PBI_QueryOrder = ["sales","customer","item","store","time","payment","rfm"]
+
+ref table sales
+ref table customer
+ref table item
+ref table store
+ref table time
+ref table payment
+ref table rfm
+ref table Insights
+ref table 'Product Tiers'
+
+ref cultureInfo en-US
+

@@ -1,0 +1,36 @@
+table item
+	lineageTag: defffe33-8a53-4e20-aa9e-d763869ce3c2
+
+	column item_key
+		dataType: string
+		lineageTag: a34874eb-39ec-4aac-8039-a4266e4bf790
+		sourceColumn: item_key
+
+	column item_name
+		dataType: string
+		lineageTag: 022b02b2-80a0-4ed1-8d10-1535b9db0f92
+		sourceColumn: item_name
+
+	column desc
+		dataType: string
+		lineageTag: be84c260-083c-4ada-8eb4-8dbfed2323a2
+		sourceColumn: desc
+
+	column man_country
+		dataType: string
+		lineageTag: 4c540c87-c6d2-469f-a58d-c3d470022f74
+		sourceColumn: man_country
+
+	column supplier
+		dataType: string
+		lineageTag: 14b3c1e4-03a2-450b-991b-ba6121eb8f91
+		sourceColumn: supplier
+
+	column 'Category Group' = VAR d = SUBSTITUTE('item'[desc], "a. ", "") RETURN SWITCH(TRUE(), LEFT(d, 8) = "Beverage", "Beverages", LEFT(d, 4) = "Food", "Food", LEFT(d, 6) = "Coffee", "Coffee & Tea", LEFT(d, 8) = "Dishware", "Dishware", d = "Kitchen Supplies", "Kitchen Supplies", "Other")
+		dataType: string
+		lineageTag: 387bed86-d648-4278-aa2a-6552aa39b5e0
+
+	partition item = m
+		mode: import
+		source = let S = Csv.Document(File.Contents(DataFolder & "item.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(S,[PromoteAllScalars=true]) in H
+

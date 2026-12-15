@@ -1,0 +1,70 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.8.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 2850,
+    "z": 0,
+    "width": 320,
+    "height": 340
+  },
+  "objects": {
+    "columnWidth": [
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "26D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "sales.Sub-category Rank"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "118D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "item.desc"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "76D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "sales.Total Revenue"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "56D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "sales.Revenue Share"
+        }
+      }
+    ]
+  }
+}

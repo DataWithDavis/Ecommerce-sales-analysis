@@ -1,0 +1,26 @@
+relationship sales_coustomer_key_customer_coustomer_key
+	fromColumn: sales.coustomer_key
+	toColumn: customer.coustomer_key
+
+relationship sales_item_key_item_item_key
+	fromColumn: sales.item_key
+	toColumn: item.item_key
+
+relationship sales_store_key_store_store_key
+	fromColumn: sales.store_key
+	toColumn: store.store_key
+
+relationship sales_time_key_time_time_key
+	fromColumn: sales.time_key
+	toColumn: time.time_key
+
+relationship sales_payment_key_payment_payment_key
+	fromColumn: sales.payment_key
+	toColumn: payment.payment_key
+
+relationship rfm_coustomer_key_customer_coustomer_key
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: rfm.coustomer_key
+	toColumn: customer.coustomer_key
+

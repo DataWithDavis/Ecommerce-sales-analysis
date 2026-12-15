@@ -1,0 +1,42 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainerMobileState/2.8.0/schema.json",
+  "position": {
+    "x": 0,
+    "y": 854,
+    "z": 0,
+    "width": 320,
+    "height": 480
+  },
+  "objects": {
+    "columnWidth": [
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "30D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "Insights.No"
+        }
+      },
+      {
+        "properties": {
+          "value": {
+            "expr": {
+              "Literal": {
+                "Value": "250D"
+              }
+            }
+          }
+        },
+        "selector": {
+          "metadata": "sales.Insight"
+        }
+      }
+    ]
+  }
+}

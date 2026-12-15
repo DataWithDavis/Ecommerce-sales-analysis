@@ -1,0 +1,276 @@
+table sales
+	lineageTag: 978913d9-1017-44f9-b9f3-c3d7db49c9da
+
+	measure 'Total Revenue' = SUM(sales[total_price])
+		formatString: #,0
+		lineageTag: 528d2a3c-0944-49ef-9c66-95d8cc7e1349
+
+	measure 'Units Sold' = SUM(sales[quantity])
+		formatString: #,0
+		lineageTag: 3f4117d5-bde3-4751-950e-b1cf1523697e
+
+	measure 'Sales Lines' = COUNTROWS(sales)
+		formatString: #,0
+		lineageTag: fc532125-b9b6-44d3-b2a5-8d72810bf42a
+
+	measure Customers = DISTINCTCOUNT(sales[coustomer_key])
+		formatString: #,0
+		lineageTag: 395bf24e-bcc2-4472-8b9e-9fe9f0f7a8b7
+
+	measure 'Average Line Value' = DIVIDE([Total Revenue], [Sales Lines])
+		formatString: #,0.00
+		lineageTag: 274ee0ab-3c00-47a8-a73a-d7001f982a1d
+
+	measure 'YoY Year' = IF(HASONEVALUE('time'[year]), VALUES('time'[year]), 2020)  // no year picked: compare the last full year
+		formatString: 0
+		isHidden
+		lineageTag: 0cd2266b-3520-45bb-8e4f-07b48eeae01b
+
+	measure 'Revenue YoY %' = VAR y = [YoY Year] VAR prev = CALCULATE([Total Revenue], 'time'[year] = y - 1) RETURN IF(y < 2021, DIVIDE(CALCULATE([Total Revenue], 'time'[year] = y) - prev, prev))  // 2021 has only 3 weeks
+		formatString: 0.0%
+		displayFolder: YoY
+		lineageTag: f16f3f4d-2350-40d9-a9c6-d987077be362
+
+	measure 'Revenue YoY Text' = VAR p = [Revenue YoY %] VAR y = [YoY Year] VAR lbl = IF(HASONEVALUE('time'[year]), "", "Last full year: ") RETURN IF(y >= 2021, "2021 is a partial year", IF(ISBLANK(p), "No earlier year", lbl & IF(ABS(p) < 0.0005, "no change", IF(p >= 0, "▲ ", "▼ ") & FORMAT(ABS(p), "0.0%")) & " (" & y & " vs " & (y - 1) & ")"))  // no year picked: the tile shows all years, so say which year the arrow is about
+		displayFolder: YoY
+		lineageTag: 54b23449-44f6-4799-bdba-fc894555b8d7
+
+	measure 'Revenue YoY Color' = VAR p = [Revenue YoY %] RETURN IF(ISBLANK(p) || ABS(p) < 0.0005, "#666666", IF(p >= 0, "#008a17", "#ec4647"))
+		isHidden
+		displayFolder: YoY
+		lineageTag: 1c9d1169-e311-48b0-9066-a5417615efe2
+
+	measure 'Transactions YoY %' = VAR y = [YoY Year] VAR prev = CALCULATE([Sales Lines], 'time'[year] = y - 1) RETURN IF(y < 2021, DIVIDE(CALCULATE([Sales Lines], 'time'[year] = y) - prev, prev))  // 2021 has only 3 weeks
+		formatString: 0.0%
+		displayFolder: YoY
+		lineageTag: 26ac5ad2-011d-4a3b-9170-99bef7803f88
+
+	measure 'Transactions YoY Text' = VAR p = [Transactions YoY %] VAR y = [YoY Year] VAR lbl = IF(HASONEVALUE('time'[year]), "", "Last full year: ") RETURN IF(y >= 2021, "2021 is a partial year", IF(ISBLANK(p), "No earlier year", lbl & IF(ABS(p) < 0.0005, "no change", IF(p >= 0, "▲ ", "▼ ") & FORMAT(ABS(p), "0.0%")) & " (" & y & " vs " & (y - 1) & ")"))  // no year picked: the tile shows all years, so say which year the arrow is about
+		displayFolder: YoY
+		lineageTag: f1fcff06-ffcc-4595-b432-905dcff719b9
+
+	measure 'Transactions YoY Color' = VAR p = [Transactions YoY %] RETURN IF(ISBLANK(p) || ABS(p) < 0.0005, "#666666", IF(p >= 0, "#008a17", "#ec4647"))
+		isHidden
+		displayFolder: YoY
+		lineageTag: 4d0481f1-e74c-463d-8cb6-2e181dbf25fa
+
+	measure 'Avg Value YoY %' = VAR y = [YoY Year] VAR prev = CALCULATE([Average Line Value], 'time'[year] = y - 1) RETURN IF(y < 2021, DIVIDE(CALCULATE([Average Line Value], 'time'[year] = y) - prev, prev))  // 2021 has only 3 weeks
+		formatString: 0.0%
+		displayFolder: YoY
+		lineageTag: 3f1fe2bc-b648-4ee5-8e95-4d5a890728d3
+
+	measure 'Avg Value YoY Text' = VAR p = [Avg Value YoY %] VAR y = [YoY Year] VAR lbl = IF(HASONEVALUE('time'[year]), "", "Last full year: ") RETURN IF(y >= 2021, "2021 is a partial year", IF(ISBLANK(p), "No earlier year", lbl & IF(ABS(p) < 0.0005, "no change", IF(p >= 0, "▲ ", "▼ ") & FORMAT(ABS(p), "0.0%")) & " (" & y & " vs " & (y - 1) & ")"))  // no year picked: the tile shows all years, so say which year the arrow is about
+		displayFolder: YoY
+		lineageTag: 6898f16e-1b4f-4ee5-9c45-9901c85e7f32
+
+	measure 'Avg Value YoY Color' = VAR p = [Avg Value YoY %] RETURN IF(ISBLANK(p) || ABS(p) < 0.0005, "#666666", IF(p >= 0, "#008a17", "#ec4647"))
+		isHidden
+		displayFolder: YoY
+		lineageTag: 2471490b-6af3-4302-a1d5-6e18b2df0185
+
+	measure 'Units YoY %' = VAR y = [YoY Year] VAR prev = CALCULATE([Units Sold], 'time'[year] = y - 1) RETURN IF(y < 2021, DIVIDE(CALCULATE([Units Sold], 'time'[year] = y) - prev, prev))  // 2021 has only 3 weeks
+		formatString: 0.0%
+		displayFolder: YoY
+		lineageTag: 0fdfab3f-935e-4638-8678-985170730bf9
+
+	measure 'Units YoY Text' = VAR p = [Units YoY %] VAR y = [YoY Year] VAR lbl = IF(HASONEVALUE('time'[year]), "", "Last full year: ") RETURN IF(y >= 2021, "2021 is a partial year", IF(ISBLANK(p), "No earlier year", lbl & IF(ABS(p) < 0.0005, "no change", IF(p >= 0, "▲ ", "▼ ") & FORMAT(ABS(p), "0.0%")) & " (" & y & " vs " & (y - 1) & ")"))  // no year picked: the tile shows all years, so say which year the arrow is about
+		displayFolder: YoY
+		lineageTag: 7a4ff376-0e75-46ad-8b57-02e1c57e4acf
+
+	measure 'Units YoY Color' = VAR p = [Units YoY %] RETURN IF(ISBLANK(p) || ABS(p) < 0.0005, "#666666", IF(p >= 0, "#008a17", "#ec4647"))
+		isHidden
+		displayFolder: YoY
+		lineageTag: 3a77371e-1f29-4fc5-b6ee-cb1b2baa70d6
+
+	measure 'Revenue Share' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], REMOVEFILTERS('item'[item_name], 'item'[desc])))  // share of all products / sub-categories, even inside a Top N visual
+		formatString: 0.0%
+		lineageTag: 1ad85cc2-ab2b-4e6f-9dca-7ee267c203fe
+
+	measure 'Revenue per Customer' = DIVIDE([Total Revenue], [Customers])
+		formatString: #,0
+		lineageTag: 96ee8b11-22d0-47f4-9ff7-fd614949b372
+
+	measure 'Per Customer YoY %' = VAR y = [YoY Year] VAR prev = CALCULATE([Revenue per Customer], 'time'[year] = y - 1) RETURN IF(y < 2021, DIVIDE(CALCULATE([Revenue per Customer], 'time'[year] = y) - prev, prev))  // 2021 has only 3 weeks
+		formatString: 0.0%
+		displayFolder: YoY
+		lineageTag: 3daf0ec1-fe6c-4987-a8dc-4dc042dd8a7f
+
+	measure 'Per Customer YoY Text' = VAR p = [Per Customer YoY %] VAR y = [YoY Year] VAR lbl = IF(HASONEVALUE('time'[year]), "", "Last full year: ") RETURN IF(y >= 2021, "2021 is a partial year", IF(ISBLANK(p), "No earlier year", lbl & IF(ABS(p) < 0.0005, "no change", IF(p >= 0, "▲ ", "▼ ") & FORMAT(ABS(p), "0.0%")) & " (" & y & " vs " & (y - 1) & ")"))  // no year picked: the tile shows all years, so say which year the arrow is about
+		displayFolder: YoY
+		lineageTag: 10a0796f-d5a8-43c2-9d2f-25ce63d1f1b1
+
+	measure 'Per Customer YoY Color' = VAR p = [Per Customer YoY %] RETURN IF(ISBLANK(p) || ABS(p) < 0.0005, "#666666", IF(p >= 0, "#008a17", "#ec4647"))
+		isHidden
+		displayFolder: YoY
+		lineageTag: 1f6ff933-d865-4683-b160-0dea1b8eed1d
+
+	measure 'Segment Revenue Share' = DIVIDE([Total Revenue], CALCULATE([Total Revenue], REMOVEFILTERS(rfm[Segment])))
+		formatString: 0.0%
+		lineageTag: 82fc3e7f-edea-416f-81fe-fb7b0eb82b7f
+
+	measure 'Tier Revenue Share' =
+			VAR lo = SELECTEDVALUE('Product Tiers'[From])
+			VAR hi = SELECTEDVALUE('Product Tiers'[To])
+			VAR t = FILTER(ADDCOLUMNS(VALUES('item'[item_name]), "@r", [Total Revenue]), [@r] > 0)
+			VAR ranked = ADDCOLUMNS(t, "@k", VAR cur = [@r] RETURN COUNTROWS(FILTER(t, [@r] > cur)) + 1)
+			RETURN DIVIDE(SUMX(FILTER(ranked, [@k] >= lo && [@k] <= hi), [@r]), SUMX(t, [@r]))  // products ranked within the current filters
+		formatString: 0.0%
+		lineageTag: ebc5cf83-6024-4d52-a0f8-0d470dcde202
+
+	measure Insight =
+			VAR tot = [Total Revenue]
+			VAR y = [YoY Year]
+			VAR p = [Revenue YoY %]
+			VAR divTop = TOPN(1, VALUES(store[division]), [Total Revenue])
+			VAR divRaw = MAXX(divTop, store[division])
+			VAR divName = UPPER(LEFT(divRaw, 1)) & LOWER(MID(divRaw, 2, 50))
+			VAR perStoreLow = MINX(VALUES(store[division]), [Revenue per Store])
+			VAR perStoreHigh = MAXX(VALUES(store[division]), [Revenue per Store])
+			VAR catTop = TOPN(1, VALUES('item'[Category Group]), [Total Revenue])
+			VAR catName = MAXX(catTop, 'item'[Category Group])
+			VAR catShare = DIVIDE(CALCULATE([Total Revenue], catTop), tot)
+			VAR quiet = CALCULATE([Customers], rfm[Segment] IN {"At Risk", "Lost Customer"})
+			VAR cardShare = DIVIDE(CALCULATE([Sales Lines], payment[trans_type] = "card"), [Sales Lines])
+			RETURN SWITCH(SELECTEDVALUE(Insights[No]),
+			    1, IF(ISBLANK(p), "Pick a year from 2015 to 2020 to compare revenue with the year before.", "Revenue " & IF(p >= 0, "grew ", "fell ") & FORMAT(ABS(p), "0.0%") & " in " & y & " compared with " & (y - 1) & " (changes under 1% are noise)."),
+			    2, IF(HASONEVALUE(store[division]), "The selected division, " & divName & ", has " & FORMAT([Stores], "#,0") & " stores earning " & FORMAT([Revenue per Store], "#,0") & " each.", "Every division earns " & FORMAT(perStoreLow, "#,0") & "-" & FORMAT(perStoreHigh, "#,0") & " per store: " & divName & " leads only because it has the most stores."),
+			    3, IF(HASONEVALUE('item'[Category Group]), "The selected category, " & catName & ", brings in " & FORMAT(tot, "#,0") & " in revenue.", "The largest category is " & catName & ", with " & FORMAT(catShare, "0.0%") & " of revenue."),
+			    4, FORMAT(quiet, "#,0") & " customers (" & FORMAT(DIVIDE(quiet, [Customers]), "0.0%") & ") have not bought for 45+ days: send them a reminder.",
+			    5, FORMAT(cardShare, "0.0%") & " of sales lines are paid by card.")  // follows every filter on the page
+		lineageTag: 0c2ce9d1-b334-4802-bea9-f2d9dbe04e2c
+
+	measure 'Sub-category Rank' = IF(HASONEVALUE('item'[desc]), RANKX(ALLSELECTED('item'[desc]), [Total Revenue]))
+		formatString: 0
+		lineageTag: 10cb2fef-babe-4755-81d9-0c471e9d9f3f
+
+	measure 'Tier Products' =
+			VAR lo = SELECTEDVALUE('Product Tiers'[From])
+			VAR hi = SELECTEDVALUE('Product Tiers'[To])
+			VAR t = FILTER(ADDCOLUMNS(VALUES('item'[item_name]), "@r", [Total Revenue]), [@r] > 0)
+			VAR ranked = ADDCOLUMNS(t, "@k", VAR cur = [@r] RETURN COUNTROWS(FILTER(t, [@r] > cur)) + 1)
+			RETURN COUNTROWS(FILTER(ranked, [@k] >= lo && [@k] <= hi))
+		formatString: #,0
+		lineageTag: b54acb6a-4669-4e35-a971-c20b91c91bd5
+
+	measure 'Products Sold' = CALCULATE(DISTINCTCOUNT('item'[item_name]), sales)  // a product is its name: 5 names have two suppliers
+		formatString: #,0
+		lineageTag: d3afadbc-46f8-499a-ae17-363372f7ca18
+
+	measure 'Avg Unit Price' = DIVIDE([Total Revenue], [Units Sold])
+		formatString: #,0.00
+		lineageTag: 1e4e97b3-ad81-4821-9ccb-ddc52e25b2f9
+
+	measure 'Unit Price YoY %' = VAR y = [YoY Year] VAR prev = CALCULATE([Avg Unit Price], 'time'[year] = y - 1) RETURN IF(y < 2021, DIVIDE(CALCULATE([Avg Unit Price], 'time'[year] = y) - prev, prev))  // 2021 has only 3 weeks
+		formatString: 0.0%
+		displayFolder: YoY
+		lineageTag: ff292ac2-3c04-4bad-9714-304ed46ec364
+
+	measure 'Unit Price YoY Text' = VAR p = [Unit Price YoY %] VAR y = [YoY Year] VAR lbl = IF(HASONEVALUE('time'[year]), "", "Last full year: ") RETURN IF(y >= 2021, "2021 is a partial year", IF(ISBLANK(p), "No earlier year", lbl & IF(ABS(p) < 0.0005, "no change", IF(p >= 0, "▲ ", "▼ ") & FORMAT(ABS(p), "0.0%")) & " (" & y & " vs " & (y - 1) & ")"))  // no year picked: the tile shows all years, so say which year the arrow is about
+		displayFolder: YoY
+		lineageTag: d43df4a3-d16b-4bbb-9eff-bb13f7964b9a
+
+	measure 'Unit Price YoY Color' = VAR p = [Unit Price YoY %] RETURN IF(ISBLANK(p) || ABS(p) < 0.0005, "#666666", IF(p >= 0, "#008a17", "#ec4647"))
+		isHidden
+		displayFolder: YoY
+		lineageTag: 268a18bd-d53c-45b9-9a02-6d3bf7a4cc54
+
+	measure 'Product Insight' =
+			VAR tot = [Total Revenue]
+			VAR r = ADDCOLUMNS(VALUES('item'[item_name]), "@r", [Total Revenue], "@u", [Units Sold])
+			VAR best = TOPN(1, r, [@r])
+			VAR most = TOPN(1, r, [@u])
+			VAR top10 = DIVIDE(SUMX(TOPN(10, r, [@r]), [@r]), tot)
+			VAR sub = TOPN(1, ADDCOLUMNS(VALUES('item'[desc]), "@r", [Total Revenue]), [@r])
+			RETURN SWITCH(SELECTEDVALUE(Insights[No]),
+			    1, "Best seller: " & MAXX(best, 'item'[item_name]) & ", with " & FORMAT(DIVIDE(MAXX(best, [@r]), tot), "0.0%") & " of revenue.",
+			    2, "The top 10 products bring only " & FORMAT(top10, "0.0%") & " of revenue: the long tail matters.",
+			    3, "Most units sold: " & MAXX(most, 'item'[item_name]) & " (" & FORMAT(MAXX(most, [@u]), "#,0") & " units).",
+			    4, "The leading sub-category is " & MAXX(sub, 'item'[desc]) & ", with " & FORMAT(DIVIDE(MAXX(sub, [@r]), tot), "0.0%") & " of revenue.",
+			    5, "The average price per unit is " & FORMAT([Avg Unit Price], "#,0.00") & " across " & FORMAT([Products Sold], "#,0") & " products.")  // follows the filters
+		lineageTag: 92a49fe2-4bb2-425b-9839-b701dc907af3
+
+	measure 'Customer Insight' =
+			VAR atRisk = CALCULATE([Revenue per Customer], REMOVEFILTERS(rfm[Segment]), rfm[Segment] = "At Risk")
+			VAR champ = CALCULATE([Revenue per Customer], REMOVEFILTERS(rfm[Segment]), rfm[Segment] = "Champion")
+			VAR allCust = CALCULATE(COUNTROWS(rfm), REMOVEFILTERS(rfm[Segment]))
+			VAR quietCust = CALCULATE(COUNTROWS(rfm), REMOVEFILTERS(rfm[Segment]), rfm[Segment] IN {"At Risk", "Lost Customer"})
+			VAR champCust = CALCULATE(COUNTROWS(rfm), REMOVEFILTERS(rfm[Segment]), rfm[Segment] = "Champion")
+			VAR champRev = DIVIDE(CALCULATE([Total Revenue], REMOVEFILTERS(rfm[Segment]), rfm[Segment] = "Champion"), CALCULATE([Total Revenue], REMOVEFILTERS(rfm[Segment])))
+			VAR topC = TOPN(1, VALUES(customer[coustomer_key]), [Total Revenue])
+			RETURN SWITCH(SELECTEDVALUE(Insights[No]),
+			    1, "At Risk customers (no purchase for 45-90 days) spent " & FORMAT(atRisk, "#,0") & " each, " & FORMAT(DIVIDE(atRisk, champ), "0%") & " of a Champion: a reminder is cheap by comparison.",
+			    2, FORMAT(DIVIDE(quietCust, allCust), "0.0%") & " of customers have not bought for 45+ days (At Risk or Lost).",
+			    3, "Champions are " & FORMAT(DIVIDE(champCust, allCust), "0.0%") & " of customers and bring " & FORMAT(champRev, "0.0%") & " of revenue.",
+			    4, "Top customer: " & CALCULATE(MAX(customer[name]), topC) & " (" & MAXX(topC, customer[coustomer_key]) & "), who spent " & FORMAT(CALCULATE([Total Revenue], topC), "#,0") & ".",
+			    5, "On average these customers last bought " & FORMAT(AVERAGE(rfm[Recency]), "0") & " days before the data ends.")  // lines 1-3 compare segments; 4-5 follow the Segment filter
+		lineageTag: 47d6a3b8-f7b2-4275-9f5b-ab4a98bd128c
+
+	measure Stores = DISTINCTCOUNT(sales[store_key])
+		formatString: #,0
+		lineageTag: d190d45e-35bc-4898-9ea2-bdfbde2de0e1
+
+	measure 'Revenue per Store' = DIVIDE([Total Revenue], [Stores])
+		formatString: #,0
+		lineageTag: d331ff0a-2e50-4feb-89ea-ac2144dd7844
+
+	measure 'Revenue per Customer per Year' = AVERAGEX(FILTER(VALUES('time'[year]), 'time'[year] < 2021), [Revenue per Customer])  // average of the full years; 2021 has only 3 weeks
+		formatString: #,0
+		lineageTag: 2c66f6d5-a1d3-47d9-9118-abf5bf75d442
+
+	column payment_key
+		dataType: string
+		isHidden
+		lineageTag: ab0934ec-2c3e-4233-8253-532efdc04dd3
+		sourceColumn: payment_key
+
+	column coustomer_key
+		dataType: string
+		isHidden
+		lineageTag: a6591bc4-aa9a-4ec6-a079-9c1e0a55f34e
+		sourceColumn: coustomer_key
+
+	column time_key
+		dataType: string
+		isHidden
+		lineageTag: 27cfac96-f5fb-4cda-a11f-c32d3b72b95d
+		sourceColumn: time_key
+
+	column item_key
+		dataType: string
+		isHidden
+		lineageTag: ff91a452-fbcb-4a14-b0f0-0a84c036859b
+		sourceColumn: item_key
+
+	column store_key
+		dataType: string
+		isHidden
+		lineageTag: 3c859628-9d70-4c6e-96fc-314bc3d7ce69
+		sourceColumn: store_key
+
+	column quantity
+		dataType: int64
+		lineageTag: 899ab115-0e13-49fe-abe2-d6954ed4c4de
+		summarizeBy: sum
+		sourceColumn: quantity
+
+	column unit
+		dataType: string
+		lineageTag: ec77ccbb-b333-490c-a286-e5a9c1ab8399
+		sourceColumn: unit
+
+	column unit_price
+		dataType: double
+		lineageTag: 2c88a9f2-571a-40cb-9099-ce6148641290
+		summarizeBy: none
+		sourceColumn: unit_price
+
+	column total_price
+		dataType: double
+		lineageTag: 10f8ddee-a791-47cc-82ff-be441669ec7b
+		summarizeBy: sum
+		sourceColumn: total_price
+
+	partition sales = m
+		mode: import
+		source = let S = Csv.Document(File.Contents(DataFolder & "sales.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(S,[PromoteAllScalars=true]), T = Table.TransformColumnTypes(H,{{"quantity", Int64.Type},{"unit_price", type number},{"total_price", type number}}) in T
+

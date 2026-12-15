@@ -1,0 +1,22 @@
+table payment
+	lineageTag: cef39c2a-403f-4cdf-9905-9508917e2ee4
+
+	column payment_key
+		dataType: string
+		lineageTag: d8efde35-2aa5-4390-ac83-66c3a6b9c7e4
+		sourceColumn: payment_key
+
+	column trans_type
+		dataType: string
+		lineageTag: bdfec38d-b77b-45b1-8854-a028b25c330f
+		sourceColumn: trans_type
+
+	column bank_name
+		dataType: string
+		lineageTag: 6dcd1e0b-f485-41a8-bc36-1614adc0289e
+		sourceColumn: bank_name
+
+	partition payment = m
+		mode: import
+		source = let S = Csv.Document(File.Contents(DataFolder & "payment.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(S,[PromoteAllScalars=true]) in H
+

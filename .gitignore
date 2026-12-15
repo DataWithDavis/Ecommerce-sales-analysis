@@ -1,0 +1,12 @@
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+venv/
+.env
+
+# Power BI: settings and data cache for this computer only (Desktop rebuilds them)
+**/.pbi/localSettings.json
+**/.pbi/cache.abf
+
+# made by the last cell of notebooks/main.ipynb (sales.csv is over 50 MB), so no need to store it
+data/processed/

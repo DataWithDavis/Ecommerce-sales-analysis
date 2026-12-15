@@ -1,0 +1,29 @@
+table customer
+	lineageTag: 0dce3c61-af36-47b8-9050-4ec013ef1742
+
+	column coustomer_key
+		dataType: string
+		lineageTag: 80f62dfd-8d01-4ba3-a929-c0c03aecf8af
+		sourceColumn: coustomer_key
+
+	column name
+		dataType: string
+		lineageTag: 810bc137-a5bc-4f4a-8f86-6700ef67034d
+		sourceColumn: name
+
+	column contact_no
+		dataType: string
+		isHidden
+		lineageTag: c7b706db-9ad2-4023-84e4-7ab84999fa51
+		sourceColumn: contact_no
+
+	column nid
+		dataType: string
+		isHidden
+		lineageTag: 25ef44e4-c60f-437c-918b-fee0baa492e6
+		sourceColumn: nid
+
+	partition customer = m
+		mode: import
+		source = let S = Csv.Document(File.Contents(DataFolder & "customer.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(S,[PromoteAllScalars=true]) in H
+

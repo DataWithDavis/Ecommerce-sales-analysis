@@ -1,0 +1,27 @@
+table store
+	lineageTag: c561c167-6bd3-4c51-9afb-0f21b3059202
+
+	column store_key
+		dataType: string
+		lineageTag: d1c2d89d-506f-44cb-9d64-a6aff0aae32d
+		sourceColumn: store_key
+
+	column division
+		dataType: string
+		lineageTag: ecee5bfa-20b6-46d5-bb41-9049b2b55af0
+		sourceColumn: division
+
+	column district
+		dataType: string
+		lineageTag: a4159b8f-6020-4e6f-ab03-4f5884869310
+		sourceColumn: district
+
+	column upazila
+		dataType: string
+		lineageTag: 28819c6c-a0ff-46ce-b4da-b6f81d2ed82e
+		sourceColumn: upazila
+
+	partition store = m
+		mode: import
+		source = let S = Csv.Document(File.Contents(DataFolder & "store.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(S,[PromoteAllScalars=true]) in H
+

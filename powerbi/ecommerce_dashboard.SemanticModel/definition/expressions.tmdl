@@ -1,0 +1,5 @@
+expression DataFolder = "C:\Users\ASUS\OneDrive\Desktop\data analytics\project ecommerce data analysis only in python\data\processed\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: d6ed25f0-0c35-4a42-8004-b6ccaa434d60
+
+	annotation PBI_ResultType = Text
+

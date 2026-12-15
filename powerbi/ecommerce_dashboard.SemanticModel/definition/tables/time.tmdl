@@ -1,0 +1,67 @@
+table time
+	lineageTag: b3413f6b-4a3b-4487-8521-ca37366ba319
+
+	column time_key
+		dataType: string
+		lineageTag: 259ff909-88ba-4e12-b6dc-37c4f51d1504
+		sourceColumn: time_key
+
+	column date
+		dataType: dateTime
+		lineageTag: fea70773-0e4f-4893-8b75-e6d63984fe6b
+		sourceColumn: date
+
+	column hour
+		dataType: int64
+		lineageTag: b16c3325-8999-4eed-8348-9c91e76864f3
+		summarizeBy: none
+		sourceColumn: hour
+
+	column day
+		dataType: int64
+		lineageTag: de0004bc-1400-408d-9789-4a15cf4bf3f6
+		summarizeBy: none
+		sourceColumn: day
+
+	column week
+		dataType: string
+		lineageTag: 31a0ba08-2ddf-4ae9-b7e1-880fbd489f82
+		sourceColumn: week
+
+	column month
+		dataType: int64
+		lineageTag: 031247cf-8e88-4db9-8484-dff67a551ba3
+		summarizeBy: none
+		sourceColumn: month
+
+	column quarter
+		dataType: string
+		lineageTag: 33add512-f365-45ce-8500-88f1e32404fc
+		sourceColumn: quarter
+
+	column year
+		dataType: int64
+		lineageTag: 164ee010-35fd-42d1-bcd4-abd3539f504d
+		summarizeBy: none
+		sourceColumn: year
+
+	column 'Month Name' = FORMAT(DATE(2000, 'time'[month], 1), "MMM")
+		dataType: string
+		lineageTag: 996b214d-9298-47d7-a944-7c1dca8e527d
+		sortByColumn: month
+
+	column 'Time Band Order' = INT('time'[hour] / 3)
+		dataType: int64
+		isHidden
+		lineageTag: 2d106567-80bf-4511-8d8c-a2a60c05b37c
+		summarizeBy: none
+
+	column 'Time Band' = SWITCH(INT('time'[hour] / 3), 0, "12-3 AM", 1, "3-6 AM", 2, "6-9 AM", 3, "9 AM-12 PM", 4, "12-3 PM", 5, "3-6 PM", 6, "6-9 PM", "9 PM-12 AM")
+		dataType: string
+		lineageTag: 06cddd74-090b-4e0a-949f-01bc14cb0bf9
+		sortByColumn: 'Time Band Order'
+
+	partition time = m
+		mode: import
+		source = let S = Csv.Document(File.Contents(DataFolder & "time.csv"),[Delimiter=",", Encoding=65001, QuoteStyle=QuoteStyle.Csv]), H = Table.PromoteHeaders(S,[PromoteAllScalars=true]), T = Table.TransformColumnTypes(H,{{"date", type datetime},{"hour", Int64.Type},{"day", Int64.Type},{"month", Int64.Type},{"year", Int64.Type}}, "en-US") in T
+

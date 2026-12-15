@@ -1,0 +1,13 @@
+table Insights
+	lineageTag: b32540d9-2447-4963-af65-0e45e8439c9d
+
+	column No
+		lineageTag: 2d1b5ef4-1f91-4e89-a26b-ad1be5185619
+		summarizeBy: none
+		isNameInferred
+		sourceColumn: [No]
+
+	partition Insights = calculated
+		mode: import
+		source = DATATABLE("No", INTEGER, {{1}, {2}, {3}, {4}, {5}})  // one row per Key Insights line; text comes from [Insight]
+
