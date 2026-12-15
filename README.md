@@ -57,7 +57,7 @@ I also built a 3-page dashboard in Power BI from the cleaned data. Every number 
 - **Group by ID, not by name.** My first "top customer" was "pooja" with 2.1M in sales. That turned out to be lots of different people who share the name. The real top customer spent 17.1K.
 - **Clean the text, not only the numbers.** One product's sub-category was written as `"Beverage - Energy/Protein "` with a space at the end. Pandas saw it as a different sub-category, so at first my notebook said healthy food was the top one. Power BI ignores the space, so the dashboard said energy drinks. I found it because the two disagreed. Now I remove extra spaces with `.str.strip()` before grouping.
 - **Watch out for incomplete years.** 2021 only has 3 weeks of data, so on a chart it looked like sales had crashed. I left it out of the time charts.
-- **Question the data itself.** Revenue is almost the same every year, every quarter and every hour of the day. Every customer also buys in every year, and only one product at a time. Real shops don't look like that, so this dataset is most likely randomly generated. I treated the time results as "no clear pattern" rather than real customer behaviour.
+- **Question the data itself.** Revenue is almost the same every year, every quarter and every hour of the day. Every customer also buys in every year and only one product at a time, and no new customer has joined since 2014. Real shops don't look like that, so this dataset is most likely randomly generated. I treated the time results as "no clear pattern" rather than real customer behaviour.
 
 ## How to run it
 ```
